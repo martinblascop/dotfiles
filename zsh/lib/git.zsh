@@ -349,6 +349,7 @@ alias glods="git log --graph --pretty='%Cred%h%Creset -%C(auto)%d%Creset %s %Cgr
 alias glola="git log --graph --pretty='%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --all"
 alias glog='git log --oneline --decorate --graph'
 alias gloga='git log --oneline --decorate --graph --all'
+alias glos="git log --first-parent --graph --format='%C(yellow)%h%C(reset) %C(white)%an%C(reset) %C(green)%ad%C(reset) %s%C(auto)%d' --date=short"
 alias glp="_git_log_prettily"
 alias glfs="git ls-files -v | grep \"^S\""
 alias gm='git merge'

@@ -187,3 +187,26 @@ plugins:
       - --context
       - $CONTEXT
       - $NAME
+  rollout-restart-pod-owner:
+    shortCut: Shift-R
+    confirm: true
+    description: Rollout Restart Owner
+    scopes:
+      - pods
+    command: bash
+    background: true
+    args:
+      - -c
+      - >-
+        k="kubectl --context $CONTEXT -n $NAMESPACE";
+        kind=$($k get pod $NAME -o jsonpath='{.metadata.ownerReferences[0].kind}');
+        owner=$($k get pod $NAME -o jsonpath='{.metadata.ownerReferences[0].name}');
+        if [ "$kind" = "ReplicaSet" ]; then
+        kind=$($k get rs $owner -o jsonpath='{.metadata.ownerReferences[0].kind}');
+        owner=$($k get rs $owner -o jsonpath='{.metadata.ownerReferences[0].name}');
+        fi;
+        case "$kind" in
+        Deployment|StatefulSet|DaemonSet)
+        $k rollout restart $kind/$owner;;
+        *) echo "Pod $NAME is owned by '${kind:-nothing}', cannot rollout restart";;
+        esac

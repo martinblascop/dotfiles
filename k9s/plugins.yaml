@@ -198,3 +198,19 @@ plugins:
     args:
       - -c
       - "kubectl --context $CONTEXT -n $NAMESPACE rollout restart deployment/$(echo $NAME | rev | cut -f1,2 -d- --complement | rev);"
+  tmux-split-horizontal:
+    shortCut: Shift-H
+    confirm: false
+    description: Split horizontal <Tmux>
+    scopes:
+      - all
+    command: tmux
+    background: true
+    args:
+      - split-window
+      - -v
+      - k9s
+      - --context
+      - $CONTEXT
+      - --command
+      - $RESOURCE_NAME
